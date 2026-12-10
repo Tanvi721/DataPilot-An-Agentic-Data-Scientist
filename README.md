@@ -86,7 +86,8 @@ docker compose up --build   # API :8000, UI :8501
 
 1. Push this project to its own GitHub repository (do not upload `.env` or `data/workspaces/`).
 2. In Render, choose **New → Blueprint**, connect the repository, and deploy its `render.yaml`.
-   The Blueprint creates separate API and Streamlit web services and wires the UI to the API.
+   The Blueprint creates separate API and Streamlit web services and wires the UI to the API's
+   public HTTPS URL. This allows the services to communicate on Render's free plan.
 3. Before adding an `LLM_API_KEY` to the public API service, note that this app does not yet have
    user authentication or request rate limits: anyone who can reach it could consume your
    provider quota. Rotate the key currently in any local `.env`, and set strict usage limits with

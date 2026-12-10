@@ -27,4 +27,4 @@ services:
         fromService:
           type: web
           name: datapilot-api
-          property: hostport
+          envVarKey: RENDER_EXTERNAL_URL
