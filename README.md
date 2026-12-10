@@ -29,7 +29,7 @@ flowchart LR
 | **ML / DL** (`app/automl.py`, `app/torch_mlp.py`) | Logistic/Ridge, Random Forest, Gradient Boosting, sklearn MLP and a **PyTorch MLP**; CV, naive baseline, holdout metrics, permutation importance, leakage + ID detection, saved pipeline |
 | **Privacy** (`app/privacy.py`) | PII (emails, phones, sensitive column names) masked before results reach the UI **or the LLM** |
 | **Serving** | FastAPI (`app/api.py`) + Streamlit (`ui/streamlit_app.py`), Docker, GitHub Actions CI |
-| **Evaluation** | Execution-accuracy benchmark for text-to-SQL (`scripts/evaluate_sql.py`), MLflow tracking, 70 unit/integration tests |
+| **Evaluation** | Execution-accuracy benchmark for text-to-SQL (`scripts/evaluate_sql.py`), MLflow tracking, 71 unit/integration tests |
 
 ## Quick start (VS Code)
 
@@ -98,7 +98,7 @@ local filesystem is temporary: uploaded workspaces and trained models can be los
 restarts or redeploys. Use an appropriately sized paid service with a persistent disk before
 relying on it to retain user data. The embedding model is downloaded on first use.
 
-## Evaluation (put real numbers on your resume)
+## Evaluation
 
 ```powershell
 python -m scripts.evaluate_sql
@@ -122,17 +122,6 @@ http://localhost:5000.
 
 Interactive docs: http://localhost:8000/docs
 
-## Design decisions worth explaining in interviews
-
-- **Why RAG for text-to-SQL?** Real schemas are big. The agent includes the full schema when it fits, otherwise
-  retrieves only relevant column cards, business definitions and previously verified queries.
-- **Why a read-only sandbox *and* a SQL validator?** LLM output is untrusted input. Either layer alone can fail.
-- **Why a leakage check in AutoML?** The most common data-science failure is a feature that secretly contains the
-  answer. Near-perfect-correlation and ID-like columns are dropped and reported.
-- **Why a naive baseline?** A model is only meaningful relative to "always predict the majority / the mean".
-- **Why mask PII before the LLM call?** Data governance: row values leave your machine for the LLM provider.
-- **Why deterministic charts?** Chart choice from result types cannot hallucinate columns.
-
 ## Known limitations
 
 - SQLite dialect only (CSV/Excel are loaded into SQLite); connecting live Postgres/MySQL would need a new datastore.
@@ -149,16 +138,5 @@ app/        agent, RAG, datastore, SQL guard, AutoML, API
 scripts/    ask / train / evaluate_sql / make_sample_data
 ui/         Streamlit app
 evals/      text-to-SQL benchmark cases
-tests/      70 tests (fake LLM + fake embedder, real SQLite, real scikit-learn, real LangGraph, real FastAPI)
+tests/      71 tests (fake LLM + fake embedder, real SQLite, real scikit-learn, real LangGraph, real FastAPI)
 ```
-
-## Resume bullets (replace X/Y with your `evaluate_sql` and MLflow numbers)
-
-- Built **DataPilot**, an agentic data scientist using **LangGraph**: hybrid-RAG (dense + BM25) over schema, business
-  glossary and verified examples, text-to-SQL with execute-and-repair loop reaching **X%** execution accuracy on a
-  12-question benchmark (**Y%** on first attempt).
-- Hardened LLM-generated SQL with a validator, read-only SQLite connection with authorizer and timeouts; masked PII
-  before LLM calls.
-- Implemented a leakage-aware **AutoML** engine (CV, baseline comparison, permutation importance; scikit-learn and
-  **PyTorch** MLP) tracked in **MLflow**; best model beat baseline ROC-AUC by **Z** on the churn dataset.
-- Shipped with **FastAPI**, **Streamlit**, **Docker** and **GitHub Actions** CI (70 automated tests).
