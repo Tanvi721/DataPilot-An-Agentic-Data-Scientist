@@ -12,7 +12,7 @@ st.set_page_config(page_title="DataPilot - Agentic Data Scientist", page_icon="ð
 
 DEFAULT_API = os.getenv("API_URL", "http://localhost:8000").strip().rstrip("/")
 if not DEFAULT_API.startswith(("http://", "https://")):
-    DEFAULT_API = f"https://{DEFAULT_API}"
+    DEFAULT_API = f"http://{DEFAULT_API}"
 
 st.session_state.setdefault("api_url", DEFAULT_API)
 st.session_state.setdefault("workspace", None)
